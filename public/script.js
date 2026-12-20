@@ -46,6 +46,15 @@ function genChart(xData,yData) {
     });
 }
 
+async function getPlants(){
+    return fetch('/plants', {
+        method: "GET"
+    }).then((res) => res.json())
+    .then((data) => {
+        return data
+    });
+}
+
 async function getTemperature(){
     return fetch("/temperature", {
         method: "GET",
@@ -79,6 +88,67 @@ async function getHumidity(){
     });
 }
 
+// const form = document.getElementById('addPlant');
+// form.addEventListener('submit', async (event) => {
+//     event.preventDefault();
+//     console.log("Adding Plant...")
+
+//     const formData = new FormData(form);
+//     const plant = Object.fromEntries(formData.entries());
+//     try {
+//         const response = await fetch('/plants', {
+//         method: 'POST',
+//         headers: { 'Content-Type': 'application/json' },
+//         body: JSON.stringify(plant),
+//         });
+
+//         const result = await response.json();
+
+//         if (!response.ok) {
+//         throw new Error(result.message || 'Could not save the plant');
+//         }
+
+//         console.log('Saved plant:', result);
+//         form.reset();
+//     } catch (error) {
+//         console.error(error);
+//         // Show an error message in the page if desired.
+//     }
+// });
+
+async function addPlant(event){
+    event.preventDefault();
+
+    const form = document.getElementById('addPlant');
+    const plant = Object.fromEntries(new FormData(form).entries());
+
+    console.log("Adding Plant...");
+    try {
+        const response = await fetch('/plants', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(plant),
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+            throw new Error(result.message);
+        }
+
+        console.log('Saved plant:', result);
+        form.reset();
+
+        const data = await getPlants();
+        populateDBTable('plantTable', data);
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+
 async function displayTemperature() {
     const tData = await getTemperature();
         const xList = tData.time;
@@ -104,19 +174,40 @@ async function displayHumidity() {
         genChart(xList,yList);
 }
 
+function populateDBTable(id, data) {
+    const table = document.getElementById(id);
+    const keys = Object.keys(data[0]);
+
+    table.innerHTML =
+    "<tr>" + keys.map(key => `<th>${key}</th>`).join("") + "</tr>" +
+    data.map(row =>
+        "<tr>" + keys.map(key => `<td>${row[key]}</td>`).join("") + "</tr>"
+      ).join("");
+}
 
 
 
 // TO DO: Display openMeteo data with chartjs and finish node lecture
 async function init(){
     console.log("Initializing");
-    
+    console.log(getPlants())
     startup();
-    
+
+    const plantForm = document.getElementById('addPlant');
+    if (plantForm != null) {
+        plantForm.addEventListener('submit', addPlant);
+    }
+
+    if (document.getElementById('plantTable') != null) {
+        const data = await getPlants();
+        populateDBTable('plantTable', data);
+    }
     if (document.getElementById('chart1') != null){
         await displayTemperature()
     }
 }
+
+
 
 
 

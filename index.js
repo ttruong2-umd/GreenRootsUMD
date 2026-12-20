@@ -1,8 +1,10 @@
+
 const express = require('express');
 const bodyParser = require('body-parser');
 const supabaseClient = require('@supabase/supabase-js');
 // const { isValidStateAbbreviation } = require('usa-state-validator');
 const dotenv = require('dotenv');
+
 
 const app = express();
 const port = 3000;
@@ -19,7 +21,6 @@ const supabase = supabaseClient.createClient(supabaseUrl, supabaseKey);
 // app.get('/index.html', (req,res) =>  {
 //   res.json(output);
 // })
-
 
 
 app.get('/hello', (req,res) =>  {
@@ -41,6 +42,74 @@ app.get('/admin', (req, res) => {
 
 app.get('/contact', (req, res) => {
   res.sendFile('public/contact.html', {root: __dirname});
+});
+const latitude = 38.98582939;
+const longitude = -76.937329584;
+
+
+app.get('/temperature', async (req, res) => {
+  
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=temperature_2m`;
+
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: 'Could not retrieve temperature data',
+      });
+    }
+
+    const result = await response.json();
+    res.json(result.hourly);
+    
+  } catch (error) {
+    console.error('Error retrieving temperature data:', error);
+    res.status(502).json({
+      message: 'Could not retrieve temperature data',
+    });
+  }
+});
+
+
+
+
+
+app.get('/precipitation', async (req, res) => {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=precipitation`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: 'Could not retrieve temperature data',
+      });
+    }
+    const result = await response.json();
+    res.json(result.hourly);
+  } catch (error) {
+    console.error('Error retrieving temperature data:', error);
+    res.status(502).json({
+      message: 'Could not retrieve temperature data',
+    });
+  }
+});
+
+app.get('/humidity', async (req, res) => {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&hourly=relative_humidity_2m`;
+  try {
+    const response = await fetch(url);
+    if (!response.ok) {
+      return res.status(response.status).json({
+        message: 'Could not retrieve temperature data',
+      });
+    }
+    const result = await response.json();
+    res.json(result.hourly);
+  } catch (error) {
+    console.error('Error retrieving temperature data:', error);
+    res.status(502).json({
+      message: 'Could not retrieve temperature data',
+    });
+  }
 });
 
 app.post('/contact', (req,res) => {
@@ -72,6 +141,7 @@ app.get('/plants', async  (req, res) => {
 });
 
 
+
 app.post('/plants', async (req, res) => {
   console.log('Attempting to add plants');
   console.log(`Request: ${JSON.stringify(req.body)}`);
@@ -79,7 +149,7 @@ app.post('/plants', async (req, res) => {
   const plantSpecies = req.body.plant_species;
   const plantOrder = req.body.plant_order;
   const plantLocation = req.body.plant_location;
-
+  
 
 
   const { data, error } = await supabase

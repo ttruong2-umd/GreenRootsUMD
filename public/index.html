@@ -5,9 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Green Roots</title>
     <link rel="stylesheet" href="styles.css">
-    </head>
+    <script src="script.js" type="module"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""></script>    
+</head>
 
-<body>
+
+<body id = "homes">
     <nav>
         <h1>GreenRoots</h1> <br>
         <ul>
@@ -17,11 +23,15 @@
             <li><a href="contact.html">Contact</a></li>
         </ul>
     </nav>
-    
-    <section class="card">     
+    <div class = "wrapper">
+        <div id="map"></div>
+    </div>
+        
+    </section>
+  </div>
         <button class="button-33">
             <input type="submit" value="" class="button1">
-                <span>SEND IT PLEASE</span>    
+                <span>Test</span>    
             </button>
         </form>
     </section>

@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Green Roots</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="script.js" defer></script>
     <link rel="stylesheet" href="styles.css">
     </head>
@@ -19,14 +21,15 @@
     </nav>
 
     <div style="width: 800px;">
-        <canvas id="graph1"></canvas>
-        
+        <canvas id="chart1"></canvas>
+        <button onclick="displayTemperature()">Get Temperature</button> 
+        <button onclick="displayPrecipitation()">Get Precipitation</button>
+        <button onclick="displayHumidity()">Get Humidity</button> 
+
+        <p id="tempOutput"></p>
     </div>
 
 
 
-    <section class="card">
-        <button onclick="submit()"></button>
-    </section>
 </body>
 </html>

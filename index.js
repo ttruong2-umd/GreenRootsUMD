@@ -125,9 +125,7 @@ app.post('/contact', (req,res) => {
 
 app.get('/plants', async  (req, res) => {
   console.log('Attempting to get all plants');
-
   const { data, error } = await supabase.from('plants').select();
-
   if (error) {
     console.log(`Error: ${JSON.stringify(error)}`);
     res.statusCode = 500;
